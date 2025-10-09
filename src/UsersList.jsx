@@ -67,7 +67,7 @@ const usersAddresses = [
   // ...1000
 ];
 
-function UsersList({ likesCounter }) {
+function UsersList() {
   const [usersData, setUsersData] = useState([]);
   const [addressesData, setAddressesData] = useState([]);
   const [loading, setLoading] = useState(false);
