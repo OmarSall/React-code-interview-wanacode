@@ -75,14 +75,14 @@ function UsersList() {
   useEffect(() => {
     setLoading(true);
 
-    Promise.resolve(users).then(data => {
-      setUsersData(data);
+    Promise.all([
+        Promise.resolve(users),
+        Promise.resolve(usersAddresses)
+    ]).then(([usersData, addressesData]) => {
+      setUsersData(usersData);
+      setAddressesData(addressesData);
       setLoading(false);
-    });
-
-    Promise.resolve(usersAddresses).then(data => {
-      setAddressesData(data);
-    });
+    })
   }, []); // 1
 
   const getUserAddress = userId => {
