@@ -73,16 +73,23 @@ function UsersList() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
+    const loadData = async () => {
+      setLoading(true);
+      try {
+        const [usersData, addressesData] = await Promise.all([
+          Promise.resolve(users),
+          Promise.resolve(usersAddresses)
+        ]);
+        setUsersData(usersData);
+        setAddressesData(addressesData);
+      } catch (error) {
+        console.error('Error loading data: ', error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-    Promise.all([
-        Promise.resolve(users),
-        Promise.resolve(usersAddresses)
-    ]).then(([usersData, addressesData]) => {
-      setUsersData(usersData);
-      setAddressesData(addressesData);
-      setLoading(false);
-    })
+    void loadData();
   }, []); // 1
 
   const getUserAddress = userId => {
