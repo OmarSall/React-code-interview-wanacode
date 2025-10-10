@@ -91,7 +91,9 @@ function UsersList() {
 
   const getRoommates = userId => {
     const address = getUserAddress(userId);
-    if (!address) return [];
+    if (!address) {
+      return [];
+    }
     return address.userIds
       .filter(id => id !== userId)
       .map(id => usersData.find(user => user.id === id));
@@ -108,9 +110,7 @@ function UsersList() {
         const roommates = getRoommates(user.id);
 
         return (
-          <div
-            className={'userInfo'}
-          >
+          <div key={user.id} className={'userInfo'}>
             <h3>{user.name}</h3>
             <p>Age: {user.age}</p>
             <p>Email: {user.email}</p>
