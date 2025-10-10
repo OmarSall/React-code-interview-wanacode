@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import {useState, useEffect, useMemo} from 'react';
 
 const users = [
   {
@@ -92,12 +92,18 @@ function UsersList() {
     void loadData();
   }, []); // 1
 
-  const getUserAddress = userId => {
-    return addressesData.find(address => address.userIds.includes(userId));
-  };
+  const addressByUserId = useMemo(() => {
+    const usersMap = {}
+    for (const address of addressesData) {
+      for (const id of address.userIds) {
+        usersMap[id] = address;
+      }
+    }
+    return usersMap;
+  },[addressesData]);
 
   const getRoommates = userId => {
-    const address = getUserAddress(userId);
+    const address = addressByUserId[userId];
     if (!address) {
       return [];
     }
@@ -113,7 +119,7 @@ function UsersList() {
   return (
     <div>
       {usersData.map(user => {
-        const address = getUserAddress(user.id);
+        const address = addressByUserId[user.id];
         const roommates = getRoommates(user.id);
 
         return (
