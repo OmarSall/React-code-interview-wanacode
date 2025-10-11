@@ -12,7 +12,7 @@ function App() {
         Re-render count: {count}
       </button>
       
-      <UsersList counter={count} />
+      <UsersList />
     </div>
   )
 }
