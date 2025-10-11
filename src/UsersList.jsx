@@ -1,4 +1,4 @@
-import {useState, useEffect, useMemo} from 'react';
+import {useState, useEffect, useMemo, useCallback} from 'react';
 import UserAddressSection from './UserAddressSection';
 import UserRoommatesSection from './UserRoommatesSection';
 
@@ -112,16 +112,18 @@ function UsersList() {
         return usersMap;
     }, [usersData]);
 
-    const getRoommates = userId => {
-        const address = addressByUserId[userId];
-        if (!address) {
-            return [];
-        }
-        return address.userIds
-            .filter(id => id !== userId)
-            .map(id => userById[id])
-            .filter(Boolean)
-    };
+    const getRoommates = useCallback(
+        (userId) => {
+            const address = addressByUserId[userId];
+            if (!address) {
+                return [];
+            }
+            return address.userIds
+                .filter(id => id !== userId)
+                .map(id => userById[id])
+                .filter(Boolean)
+        }, [addressByUserId, userById]
+    )
 
     if (loading) {
         return <div>Loading users...</div>;
@@ -140,8 +142,8 @@ function UsersList() {
                         <p>Email: {user.email}</p>
                         <p>Phone: {user.phone}</p>
 
-                        <UserAddressSection address={address} />
-                        <UserRoommatesSection roommates={roommates} />
+                        <UserAddressSection address={address}/>
+                        <UserRoommatesSection roommates={roommates}/>
                     </div>
                 );
             })}
