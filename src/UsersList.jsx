@@ -1,4 +1,6 @@
 import {useState, useEffect, useMemo} from 'react';
+import UserAddressSection from './UserAddressSection';
+import UserRoommatesSection from './UserRoommatesSection';
 
 const users = [
     {
@@ -138,28 +140,8 @@ function UsersList() {
                         <p>Email: {user.email}</p>
                         <p>Phone: {user.phone}</p>
 
-                        {address ? (
-                            <div>
-                                <h4>Address:</h4>
-                                <p>
-                                    {address.street}, {address.city}, {address.state}{' '}
-                                    {address.zipCode}
-                                </p>
-
-                                <h4>Roommates:</h4>
-                                {roommates.length > 0 ? (
-                                    <ul>
-                                        {roommates.map(roommate => (
-                                            <li key={roommate.id}>{roommate.name}</li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <p>No roommates</p>
-                                )}
-                            </div>
-                        ) : (
-                            <p>No address found</p>
-                        )}
+                        <UserAddressSection address={address} />
+                        <UserRoommatesSection roommates={roommates} />
                     </div>
                 );
             })}
